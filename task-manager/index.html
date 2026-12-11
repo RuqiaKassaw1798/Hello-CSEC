@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+  </head>
+
+  <body>
+    <header>
+      <h1>Task Manager</h1>
+
+      <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#my-tasks">My Tasks</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+        <a href="#create-task">Create Task</a>
+        <a href="#search-filter">Search &amp; Filter</a>
+      </nav>
+
+      <section aria-label="User profile">
+        <h2>User Profile</h2>
+        <p><strong>Name:</strong> Ruqia</p>
+        <p><strong>Role:</strong> Student</p>
+      </section>
+    </header>
+
+    <main>
+      <section id="dashboard">
+        <h2>Dashboard</h2>
+
+        <ul>
+          <li><strong>Total Tasks:</strong> 15</li>
+          <li><strong>Completed:</strong> 7</li>
+          <li><strong>Pending:</strong> 5</li>
+          <li><strong>Overdue:</strong> 3</li>
+        </ul>
+      </section>
+
+      <section id="create-task">
+        <h2>Create a New Task</h2>
+
+        <form>
+          <fieldset>
+            <legend>Task Details</legend>
+
+            <p>
+              <label for="task-title">Task Title:</label>
+              <input
+                type="text"
+                id="task-title"
+                name="task-title"
+                required
+                placeholder="e.g. Work on Project..."
+              />
+            </p>
+
+            <p>
+              <label for="description">Task Description:</label>
+              <textarea
+                id="description"
+                name="description"
+                placeholder="Briefly describe what you need to do..."
+              ></textarea>
+            </p>
+
+            <p>
+              <label for="due-date">Due Date:</label>
+              <input type="date" id="due-date" name="due-date" required />
+            </p>
+
+            <p>
+              <label for="priority">Priority:</label>
+              <select id="priority" name="priority" required>
+                <option value="">Select Priority</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </p>
+
+            <p>
+              <label for="category">Category:</label>
+              <select id="category" name="category" required>
+                <option value="">Select Category</option>
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="work">Work</option>
+                <option value="health">Health</option>
+                <option value="other">Other</option>
+              </select>
+            </p>
+
+            <p>
+              <label for="status">Status:</label>
+              <select id="status" name="status" required>
+                <option value="">Select Status</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Reminder Settings</legend>
+
+            <p>
+              <label for="reminder">Set Reminder:</label>
+              <input type="checkbox" id="reminder" name="reminder" />
+            </p>
+          </fieldset>
+
+          <button type="submit">Add Task</button>
+        </form>
+      </section>
+
+      <section id="my-tasks">
+        <h2>My Tasks</h2>
+
+        <table border="1">
+          <caption>
+            Your current tasks
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Task Title</th>
+              <th scope="col">Description</th>
+              <th scope="col">Due Date</th>
+              <th scope="col">Priority</th>
+              <th scope="col">Category</th>
+              <th scope="col">Status</th>
+              <th scope="col">Completion</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Complete HTML Assignment</td>
+              <td>Finish the Personal Task Manager practical assignment</td>
+              <td>
+                <time datetime="2026-12-15">December 15, 2026</time>
+              </td>
+              <td>High</td>
+              <td>Education</td>
+              <td>In Progress</td>
+              <td>
+                <input
+                  type="checkbox"
+                  name="html-completed"
+                  aria-label="Mark HTML assignment as completed"
+                />
+              </td>
+              <td>
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Psychology Assignment</td>
+              <td>Complete the assigned psychology work</td>
+              <td>
+                <time datetime="2026-12-17">December 17, 2026</time>
+              </td>
+              <td>High</td>
+              <td>Education</td>
+              <td>Pending</td>
+              <td>
+                <input
+                  type="checkbox"
+                  name="psychology-completed"
+                  aria-label="Mark Psychology assignment as completed"
+                />
+              </td>
+              <td>
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Cyber Security Presentation</td>
+              <td>Prepare and deliver the cyber security presentation</td>
+              <td>
+                <time datetime="2026-12-19">December 19, 2026</time>
+              </td>
+              <td>High</td>
+              <td>Education</td>
+              <td>Pending</td>
+              <td>
+                <input
+                  type="checkbox"
+                  name="cybersecurity-completed"
+                  aria-label="Mark Cyber Security Presentation as completed"
+                />
+              </td>
+              <td>
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Electrical Design Project</td>
+              <td>Complete the electrical design project</td>
+              <td>
+                <time datetime="2026-12-15">December 15, 2026</time>
+              </td>
+              <td>High</td>
+              <td>Education</td>
+              <td>Pending</td>
+              <td>
+                <input
+                  type="checkbox"
+                  name="electrical-completed"
+                  aria-label="Mark Electrical Design Project as completed"
+                />
+              </td>
+              <td>
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Final Examination</td>
+              <td>Prepare for the final examination</td>
+              <td>
+                <time datetime="2027-01-11">January 11, 2027</time>
+              </td>
+              <td>High</td>
+              <td>Education</td>
+              <td>Pending</td>
+              <td>
+                <input
+                  type="checkbox"
+                  name="exam-completed"
+                  aria-label="Mark Final Examination as completed"
+                />
+              </td>
+              <td>
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="categories">
+        <h2>Categories</h2>
+
+        <p>
+          Tasks can be categorized into different types based on their nature
+          and purpose. The following categories are available:
+        </p>
+
+        <article>
+          <h3>Personal</h3>
+          <p>Tasks related to personal life.</p>
+          <p>
+            <strong>Example:</strong> Grocery shopping, cleaning, and personal
+            projects.
+          </p>
+        </article>
+
+        <article>
+          <h3>Education</h3>
+          <p>School assignments, studying, and exams.</p>
+          <p>
+            <strong>Example:</strong> Completing homework, attending classes,
+            and preparing for tests.
+          </p>
+        </article>
+
+        <article>
+          <h3>Work</h3>
+          <p>Professional tasks and projects.</p>
+          <p>
+            <strong>Example:</strong> Meeting deadlines, collaborating with team
+            members, and attending meetings.
+          </p>
+        </article>
+
+        <article>
+          <h3>Health</h3>
+          <p>Health-related activities and appointments.</p>
+          <p>
+            <strong>Example:</strong> Scheduling doctor visits, exercising, and
+            maintaining a healthy lifestyle.
+          </p>
+        </article>
+
+        <article>
+          <h3>Other</h3>
+          <p>Tasks that do not fit into the other categories.</p>
+        </article>
+      </section>
+
+      <section id="search-filter">
+        <h2>Search and Filter Tasks</h2>
+
+        <form>
+          <fieldset>
+            <legend>Search and Filter Options</legend>
+
+            <p>
+              <label for="search">Search Tasks:</label>
+              <input
+                type="search"
+                id="search"
+                name="search"
+                placeholder="Enter task title..."
+              />
+            </p>
+
+            <p>
+              <label for="filter-category">Filter by Category:</label>
+              <select id="filter-category" name="category">
+                <option value="">All Categories</option>
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="work">Work</option>
+                <option value="health">Health</option>
+                <option value="other">Other</option>
+              </select>
+            </p>
+
+            <p>
+              <label for="filter-status">Filter by Status:</label>
+              <select id="filter-status" name="status">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </p>
+
+            <button type="submit">Search</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+
+        <p>
+          This Task Manager application is designed to help users efficiently
+          manage their tasks and stay organized. Users can create, edit, and
+          delete tasks, as well as categorize them based on their nature. The
+          application also provides a dashboard to track task progress and
+          completion status.
+        </p>
+
+        <p>
+          Developed by Ruqia, a student passionate about productivity and task
+          management.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <h2>Task Manager</h2>
+      <p>&copy; 2026 Task Manager. All rights reserved.</p>
+      <p>Developed by Ruqia.</p>
+
+      <section>
+        <h3>Contact me</h3>
+
+        <p>
+          GitHub:
+          <a
+            href="https://github.com/RuqiaKassaw1798"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit My GitHub
+          </a>
+        </p>
+
+        <p>
+          Email:
+          <a href="mailto:ruqiakassaw48@gmail.com"> ruqiakassaw48@gmail.com </a>
+        </p>
+      </section>
+    </footer>
+  </body>
+</html>
