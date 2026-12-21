@@ -45,7 +45,3 @@ evergreen-forecast/
 ├── script.js
 └── README.md
 ```
-
-## 📄 License
-
-This project was created for educational and learning purposes.
