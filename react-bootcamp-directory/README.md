@@ -39,8 +39,8 @@ src/
 ### 1. Clone the repository
 
 ````bash
-git clone https://github.com/RuqiaKassaw1798```
-
+git clone https://github.com/RuqiaKassaw1798
+````
 ### 2. Navigate into the project
 
 ```bash
