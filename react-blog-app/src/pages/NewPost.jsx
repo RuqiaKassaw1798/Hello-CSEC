@@ -198,7 +198,8 @@ function NewPost({ addPost }) {
         JSON.stringify([...savedPosts, newPost.id]),
       );
 
-      navigate(`/post/${newPost.id}`);
+      // Navigate to the correct post detail route
+      navigate(`/posts/${newPost.id}`);
     } catch (err) {
       console.error("Could not publish post:", err);
       setError("Something went wrong while saving your post.");
@@ -256,6 +257,7 @@ function NewPost({ addPost }) {
             <option value="Personal Stories">Personal Stories</option>
             <option value="Technology">Technology</option>
             <option value="Ideas">Ideas</option>
+            <option value="Other">Other</option>
           </select>
         </div>
 

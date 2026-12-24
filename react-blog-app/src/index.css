@@ -3,10 +3,35 @@
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #F1EEE5;
-  background: #171A18;
+
+  --bg-color: #171A18;
+  --card-bg: #222622;
+  --text-color: #F1EEE5;
+  --muted-text: #B8B9AF;
+  --accent-color: #A5AD8B;
+  --border-color: rgba(165, 173, 139, 0.2);
+  --input-bg: #222622;
+
+  color: var(--text-color);
+  background: var(--bg-color);
+  color-scheme: dark;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="light"] {
+  --bg-color: #F5F3EC;
+  --card-bg: #FFFFFF;
+  --text-color: #252923;
+  --muted-text: #686D63;
+  --accent-color: #727D55;
+  --border-color: rgba(60, 70, 50, 0.2);
+  --input-bg: #FFFFFF;
+
+  color: var(--text-color);
+  background: var(--bg-color);
+  color-scheme: light;
 }
 
 * {
@@ -15,12 +40,31 @@
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+  background: var(--bg-color);
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
-  background: #171A18;
-  color: #F1EEE5;
+  background: var(--bg-color);
+  color: var(--text-color);
   line-height: 1.7;
+  font-family: 'DM Sans', sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-color);
+}
+
+p {
+  color: var(--text-color);
 }
 
 a {
@@ -39,12 +83,42 @@ button {
   cursor: pointer;
 }
 
+input,
+textarea,
+select {
+  color: var(--text-color);
+  background: var(--input-bg);
+  border-color: var(--border-color);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted-text);
+}
+
 img {
   display: block;
   max-width: 100%;
 }
 
 ::selection {
-  background: #A5AD8B;
-  color: #171A18;
+  background: var(--accent-color);
+  color: var(--bg-color);
+}
+
+body,
+header,
+nav,
+main,
+section,
+article,
+footer,
+button,
+input,
+textarea,
+select {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }

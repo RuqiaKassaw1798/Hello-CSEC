@@ -2,16 +2,37 @@ import { Link } from "react-router";
 import PostCard from "../components/PostCard";
 
 function Home({ posts, loading, error }) {
+  // Loading state
   if (loading) {
-    return <p className="status-message">Loading stories...</p>;
+    return (
+      <main className="home-page">
+        <p className="status-message">Loading stories...</p>
+      </main>
+    );
   }
 
-  if (error) {
-    return <p className="status-message">{error}</p>;
+  // Error state (only show if there are no saved stories)
+  if (error && posts.length === 0) {
+    return (
+      <main className="home-page">
+        <p className="status-message">{error}</p>
+      </main>
+    );
   }
 
+  // Empty state
   if (posts.length === 0) {
-    return <p className="status-message">No stories available yet.</p>;
+    return (
+      <main className="home-page">
+        <p className="status-message">
+          No stories available yet. Be the first to share one!
+        </p>
+
+        <Link to="/new" className="hero-link">
+          Share your story →
+        </Link>
+      </main>
+    );
   }
 
   const featuredPost = posts[0];
@@ -19,6 +40,7 @@ function Home({ posts, loading, error }) {
 
   return (
     <main className="home-page">
+      {/* Hero section */}
       <section className="hero-section">
         <p className="eyebrow">AN INDEPENDENT JOURNAL</p>
 
@@ -37,6 +59,7 @@ function Home({ posts, loading, error }) {
         </Link>
       </section>
 
+      {/* Featured story */}
       <section className="featured-section">
         <div className="section-heading">
           <h2>Featured Story</h2>
@@ -45,18 +68,22 @@ function Home({ posts, loading, error }) {
         <PostCard post={featuredPost} />
       </section>
 
-      <section className="latest-section">
-        <div className="section-heading">
-          <h2>Latest Stories</h2>
-        </div>
+      {/* Latest stories */}
+      {latestPosts.length > 0 && (
+        <section className="latest-section">
+          <div className="section-heading">
+            <h2>Latest Stories</h2>
+          </div>
 
-        <div className="posts-grid">
-          {latestPosts.map((post) => (
-            <PostCard key={post.id} post={post} />
-          ))}
-        </div>
-      </section>
+          <div className="posts-grid">
+            {latestPosts.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </div>
+        </section>
+      )}
 
+      {/* Share your story */}
       <section className="share-section">
         <p className="eyebrow">YOUR VOICE MATTERS</p>
 

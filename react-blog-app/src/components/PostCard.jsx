@@ -78,7 +78,7 @@ function PostCard({ post }) {
           <span>By {post.author}</span>
 
           <div className="post-card-actions">
-            <Link to={`/post/${post.id}`}>Read Full Story →</Link>
+            <Link to={`/posts/${post.id}`}>Read Full Story →</Link>
 
             {canEdit && (
               <Link to={`/edit/${post.id}`} className="edit-link">
